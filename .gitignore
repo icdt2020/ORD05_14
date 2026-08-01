@@ -1,0 +1,9 @@
+# SQL credential files - never commit these
+sqlkey.bin
+sqlcred.txt
+sqlcred.xml
+
+# Local run artifacts
+*.log
+*.pdf
+*.html
