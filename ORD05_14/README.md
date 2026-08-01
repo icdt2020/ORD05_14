@@ -7,8 +7,11 @@ Automated daily report: queries the ORD05-14 dataset, renders a PDF, and emails 
 - `sql/_cmsp_ORD05-14_OpenSalesOrdersWithTotalAndGPDetail.sql`
   Stored procedure. Validated against real report output (orders B12690, B14039) — see inline comments for which formulas are confirmed vs. inferred.
 
-- `powershell/Send-ORD05-14-Report.ps1`
-  Standalone automation script (no SSRS dependency). Queries the proc, builds an HTML report, converts to PDF via headless Edge, and emails a link to the shared output location.
+- `powershell/Send-ORD05-14-Report_v5.ps1` through `_v8.ps1`
+  Standalone automation script (no SSRS dependency), kept as separate versioned files rather than overwritten in place, so the fix history is traceable. **`_v8.ps1` is the current version to use** — see the commit log for what changed at each step (v5: initial standalone rewrite, v6: fixed a self-copy crash, v7: fixed credential storage for Task Scheduler compatibility, v8: added `-MailTo` as a parameter).
+
+- `SETUP.md`
+  Full one-time setup procedure: stored proc deployment, credential setup, SMTP relay configuration, Task Scheduler configuration, and known open items.
 
 ## Running it
 
